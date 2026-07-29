@@ -57,7 +57,7 @@ YOLOv8 Detection (fine-tuned) ── classifies + localizes: "signature" / "stam
 ## Key Technical Details
 
 **Detection**
-- Started with an attempt to train a custom YOLOv8 model from scratch; annotation quality/coverage made this unreliable, so the approach was switched to fine-tuning a pre-trained YOLOv8 checkpoint on the custom dataset instead — a pragmatic tradeoff worth mentioning in interviews as a real design decision, not just a default choice.
+- Started with an attempt to train a custom YOLOv8 model from scratch; annotation quality/coverage made this unreliable, so the approach was switched to fine-tuning a pre-trained YOLOv8 checkpoint on the custom dataset instead 
 - Detected classes: `signature`, `stamp`. Crops for each are saved separately for downstream processing.
 
 **Signature extraction** (`process_image_combined`)
@@ -87,7 +87,6 @@ Deepsign-Stamp-Detection/
 ├── docs/                     # demo images (add your before/after captures here)
 └── README.md
 ```
-*(Rename the scripts above to match your actual filenames — this structure is inferred from the shared code; update as needed.)*
 
 ## Setup
 
@@ -114,7 +113,6 @@ Debug intermediate images (blue-mask, CLAHE output, thresholded masks, etc.) are
 
 - Custom YOLOv8 training from scratch struggled with annotation quality — a larger, more carefully annotated dataset (or active-learning-based annotation) would likely improve detection recall over the fine-tuned baseline.
 - Extraction thresholds (HSV ranges, CLAHE clip limits, region-size constants) are currently hand-tuned constants — could be made adaptive per-document for scans with very different lighting/ink conditions.
-- [ADD: any evaluation numbers you have — detection mAP, extraction accuracy on a held-out set, processing time per document]
 
 ## Acknowledgments
 
